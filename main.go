@@ -14,7 +14,9 @@ type Config struct{
 type Server struct{
 
 	Config 
+	peers map[*Peer]bool
 	ln net.Listener
+	addPeerch chan *Peer
 }
 
 func NewServer(cfg Config)*Server{
@@ -23,6 +25,8 @@ func NewServer(cfg Config)*Server{
 	}
 	return &Server{
 		Config: cfg,
+		peers: make(map[*Peer]bool),
+		addPeerch:make(chan *Peer) ,
 	}
 }
 
@@ -42,6 +46,11 @@ func (s *Server) Start() error{
 }
 
 
+func (s *Server)loop(){
+	
+}
+
+
 func (s *Server) acceptLoop() error{
 for{
 	conn,err:=s.ln.Accept();
@@ -58,7 +67,7 @@ for{
 
 func (s *Server)handleConn(conn net.Conn){
 
-	
+
 }
 
 func main(){
